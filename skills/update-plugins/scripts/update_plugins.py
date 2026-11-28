@@ -115,7 +115,8 @@ def pid_alive(pid):
 
 def cache_root(plugins):
     """The plugin cache, found from where an installed plugin lives (so a moved config folder still works)."""
-    for p in plugins:
+    # A bundled plugin (cc-plugin-*@builtin) is listed with no installPath: only the ones that have a folder count.
+    for p in (p for p in plugins if p.get('installPath')):
         parts = Path(p['installPath']).parts
         if 'cache' in parts:
             return Path(*parts[:parts.index('cache') + 1])
@@ -133,7 +134,7 @@ def clean_orphans(plugins, market=None, plugin=None):
     `market` limits it to one marketplace's folder, `plugin` (a (marketplace, name) pair) to one plugin's.
     Returns what it removed, and what it kept because a session is still using it."""
     root = cache_root(plugins).resolve()
-    installed = {Path(p['installPath']).resolve() for p in plugins}
+    installed = {Path(p['installPath']).resolve() for p in plugins if p.get('installPath')}
     removed, kept, freed = [], [], 0
     if not root.is_dir():
         return {'removed': removed, 'kept_in_use': kept, 'freed_mb': 0.0}

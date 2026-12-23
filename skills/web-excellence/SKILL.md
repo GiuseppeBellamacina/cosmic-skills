@@ -59,8 +59,23 @@ Candidates to check before reaching for a library: View Transitions, Popover and
 
 - **Motion, feedback and UX**: read [references/interactions.md](references/interactions.md) before designing any interaction. Choose the ones that help this site; all of them at once is noise.
 - **Design**: one type scale, one spacing scale, semantic color tokens, light and dark if the site calls for it. Design every state (loading, empty, error, success, long content), not only the happy one.
-- **3D and graphics**: use them when they tell something a flat page cannot. Pick the lightest tool that does it (CSS 3D, then a shader, then three.js or WebGPU), with a static fallback, lazy loading and a pause when off screen. When the result needs real modeling, baking or animation, **ask** whether to use a special tool such as Blender: say what it adds and what must be installed. Export compressed glTF. Use an installed 3D or WebGPU skill (such as `vgpu`) if there is one.
+- **3D and graphics**: use them when they tell something a flat page cannot. Pick the lightest tool that does it (CSS 3D, then a shader, then three.js or WebGPU), with a static fallback, lazy loading and a pause when off screen. When the result needs real modeling, baking or animation, **ask** whether to use Blender, and drive it **through a Blender MCP server**. If none is connected, say what it adds and help set up the official one from Blender Lab (<https://www.blender.org/lab/mcp-server/>). It runs code inside Blender, so save the file first. Export compressed glTF. Use an installed 3D or WebGPU skill (such as `vgpu`) if there is one.
 - Use an installed frontend design skill for visual taste if there is one; this flow and its stops still apply.
+
+### Libraries worth proposing
+
+Only when the platform is not enough. Say why, read the current docs and license before adding one, and load it only where it is used.
+
+| Need | Look at |
+| --- | --- |
+| WebGPU shaders, compute, generative visuals | [vgpu](https://github.com/vercel-labs/vgpu) by Vercel (the `vercel-labs` one, not a fork) |
+| 3D scenes | three.js, React Three Fiber with drei in React |
+| A light full-screen shader or effect | OGL |
+| Orchestrated or gesture-driven animation | Motion, GSAP |
+| Smooth scrolling for a scroll-driven story | Lenis |
+| Interactive vector animation | Rive |
+
+This is a starting point, not a limit: search for something better suited to the case.
 
 ## 5. Verify
 

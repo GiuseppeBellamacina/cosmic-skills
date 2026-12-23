@@ -1,11 +1,11 @@
 {
   "name": "cosmic-skills",
   "displayName": "Cosmic Skills",
-  "version": "0.1.2",
-  "description": "Personal skills: epic-flow runs a project as an epic with one sub-issue and one branch per macro-step, and update-plugins refreshes marketplaces and plugins and cleans the cache.",
+  "version": "0.2.0",
+  "description": "Personal skills: epic-flow runs a project as an epic with one sub-issue and one branch per macro-step, web-excellence builds websites to a high standard with mocks and modern web guidance, and update-plugins refreshes marketplaces and plugins and cleans the cache.",
   "author": { "name": "Giuseppe Bellamacina", "url": "https://github.com/GiuseppeBellamacina" },
   "homepage": "https://github.com/GiuseppeBellamacina/cosmic-skills",
   "repository": "https://github.com/GiuseppeBellamacina/cosmic-skills",
   "license": "MIT",
-  "keywords": ["skills", "workflow", "github", "issues", "plugins"]
+  "keywords": ["skills", "workflow", "github", "issues", "plugins", "web", "frontend"]
 }

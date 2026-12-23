@@ -17,7 +17,9 @@ The goal is a site that moves the craft forward, not a competent template. Do no
 
 ## 0. Understand
 
-Read the existing code and look at the running site, if there is one. Establish who it is for, the one thing a visitor must do, the content that exists, the devices and browsers to support, and the constraints (brand, stack, hosting). Ask only what you cannot find and what would change the design, all at once.
+Read the existing code and look at the running site, if there is one. Establish who it is for, the one thing a visitor must do, the content that exists, the devices and browsers to support, and the constraints (brand, stack, hosting). Ask only what you cannot find and what would change the design, all at once. If the project has a `DESIGN.md`, it holds earlier decisions: follow it.
+
+Before a redesign or refactor, record what must not be lost: screenshots of the current pages, the public URLs, forms, analytics events and SEO metadata. Compare against it in step 5; a URL that changes gets a redirect.
 
 ## 1. References
 
@@ -36,12 +38,13 @@ Required for a new page or UI, a redesign, or a refactor that changes what the u
 - Keep them out of the production code (a `mocks/` folder or an artifact), and open or screenshot them yourself before showing them.
 - For each: what it is, its main risk, what it costs to build. Say which you recommend.
 - **Wait for the user's choice.** Mixing two of them is a normal answer.
+- Then write the choice in the project's `DESIGN.md` (direction, references, type and spacing scales, color tokens, motion rules) and keep it current.
 
 A large refactor with no visible change needs a short written plan instead of a picture, and the same wait.
 
 ## 3. Modern Web Guidance, per use case
 
-Chrome's official, expert-reviewed guides. One search per use case, in English, described by what it does ("animate a dialog backdrop", "lazy load hero image"), with nothing private from the project in the query:
+Chrome's official, expert-reviewed guides. If the `modern-web-guidance` skill is installed, invoke it; otherwise use its CLI. One search per use case, in English, described by what it does ("animate a dialog backdrop", "lazy load hero image"), with nothing private from the project in the query:
 
 ```bash
 npx -y modern-web-guidance@latest search "<use case>" --telemetry=false
@@ -69,7 +72,10 @@ Run the site and check it in a real browser, on a narrow and a wide viewport. Me
 | **Accessibility** | WCAG 2.2 AA. Everything works by keyboard with visible focus; contrast; semantic HTML; targets at least 24×24 px (aim for 44 on touch); `prefers-reduced-motion` honored. |
 | **Security** | Validation and authorization on the server; output encoded, no unsanitized `innerHTML`; strict CSP, HSTS and the usual headers; `Secure` `HttpOnly` `SameSite` cookies and CSRF protection; no secrets in client code; few, audited dependencies, SRI on third-party scripts. |
 | **Robustness** | No console errors; slow network, failed request and no-JavaScript cases behave sensibly. |
+| **Privacy** | Collect only what is needed. Where the law asks for consent (GDPR and the like), nothing non-essential loads before it, refusing is as easy as accepting, and there is a privacy notice. Self-host fonts and other assets. |
 | **Findability** | Title, description, social preview, semantic headings, structured data where it fits (public sites). |
+
+Measure with `npx -y lighthouse <url>` on a production build, or the browser's performance tools. Lighthouse does not measure INP: interact with the page and record it in the browser, or report Total Blocking Time and say it is a proxy.
 
 For auth, payments, uploads or personal data, look up the current OWASP guidance for that case and run a security review of the change.
 
